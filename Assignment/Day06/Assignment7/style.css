@@ -1,0 +1,63 @@
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f2f2f2;
+}
+
+header {
+    background-color: #163d70;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+nav {
+    background-color: #222;
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 20px;
+}
+
+.container {
+    padding: 25px;
+    text-align: center;
+}
+
+table {
+    width: 80%;
+    margin: auto;
+    border-collapse: collapse;
+    background-color: white;
+}
+
+th, td {
+    border: 1px solid black;
+    padding: 12px;
+}
+
+th {
+    background-color: #163d70;
+    color: white;
+}
+
+.course:nth-child(even) {
+    background-color: #e6e6e6;
+}
+
+#registrationLink {
+    color: blue;
+    font-weight: bold;
+}
+
+footer {
+    background-color: #163d70;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
