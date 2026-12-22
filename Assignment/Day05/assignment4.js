@@ -1,5 +1,5 @@
 //1
-console.log("\n Question 1\n \n")
+
 const student = {
     studentId: 101,
     fullName: "Asiya Tamboli",
@@ -23,7 +23,6 @@ console.log(JavaScript);
 
 
 //2
-console.log("\n \n Question 2\n \n ")
 
 let students = ["Asiya","Shravani","Prachi","Sufiya"]
 console.log("original array students: ")
@@ -47,7 +46,6 @@ console.log(last)
 
 
 //3
-console.log("\n \n Question 3\n \n ")
 
 let marks = [35, 67, 82, 49, 90, 58]
 
