@@ -15,3 +15,4 @@ db_pool = pooling.MySQLConnectionPool(
 
 def get_connection():
     return db_pool.get_connection()
+    
