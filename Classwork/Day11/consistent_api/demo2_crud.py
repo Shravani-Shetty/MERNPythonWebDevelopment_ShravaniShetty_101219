@@ -1,6 +1,11 @@
 from fastapi import FastAPI
+from fastapi import Request
 from pydantic import BaseModel
 from database import get_connection
+from dotenv import load_dotenv
+import os
+from utils import success, error
+import uvicorn
 
 app=FastAPI();
 
@@ -16,8 +21,10 @@ def get_users():
             sql = "select id, name, email, role from users"
             cursor.execute(sql)
             user = cursor.fetchall()
-            return user
-
+            if users:
+                return success(users)
+            else:
+                return error("User not found")
 
 @app.get("/users/{id}")
 def get_users(id: int):
@@ -26,7 +33,10 @@ def get_users(id: int):
            sql = "select id, name, email, role from users where id = %s"
            cursor.execute(sql,(id,))
            user = cursor.fetchone()
-           return user
+            if users:
+                 return success(users)
+            else:
+                return error("User not found")
 
 
 @app.post("/users")
@@ -37,9 +47,11 @@ def add_users(user: User):
             values = (user.name, user.email, user.role)
             cursor.execute(sql, values)
             db.commit()
-            return{
-                "message": "User added successfully"
-            }
+
+            if cursor.rowcount == 1:
+                return success(users)
+            else:
+                return error("User not found")
 
     
 
@@ -52,9 +64,10 @@ def update_user(id: int, user: User):
             values = (user.name, user.email, user.role, id)
             cursor.execute(sql,values)
             db.commit()
-            return{
-                "message": "User updated successfully"
-            }
+            if cursor.rowcount == 1:
+                return success(users)
+            else:
+                return error("User not found")
 
 
 @app.delete("/users/{id}")
@@ -64,7 +77,12 @@ def delete_user(id: int):
             sql = "Delete from users where id =%s"
             cursor.execute(sql,(id,))
             db.commit()
-            return{
-                "message":"User deleted successfully"
-            }
+            if cursor.rowcount == 1:
+                return success(users)
+            else:
+                return error("User not found")
 
+if __name__ == "__main__":
+    uvicorn.run("demo1:app", 
+    port=int(os.getenv("PORT", 5000)), 
+    reload=True)
